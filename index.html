@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Shuttumani!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #7cc6e6;
+            font-family: 'Fuzzy Bubbles', cursive;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .box {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 40px;
+            margin: 20px;
+            max-width: 90%;
+        }
+        .baby-pink { background-color: #ffc1cc; }
+        .baby-yellow { background-color: #fffac8; }
+        button {
+            background-color: #ffc1cc;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 30px;
+            font-family: 'Fuzzy Bubbles', cursive;
+            border-radius: 20px;
+            margin: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        .baby-blue-btn { background-color: #a0d8ef; }
+        .kisses {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 80%;
+        }
+        .kisses img {
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+        }
+        #slide1 { opacity: 1; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Slide 1 -->
+    <div id="slide1" class="slide active">
+        <button class="baby-blue-btn" onclick="showSlide(2)">surprisee</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div id="slide2" class="slide">
+        <div class="box baby-pink">happy new year my shuttumaniiii</div>
+        <div>
+            <button onclick="showSlide(3)">heheh</button>
+            <button onclick="showSlide(4)">no</button>
+        </div>
+    </div>
+
+    <!-- Slide 3 (heheh) -->
+    <div id="slide3" class="slide">
+        <div class="box">shyo nte cutie pie</div>
+        <button onclick="goBack(2)">previous slide</button>
+        <button onclick="showSlide(5)">next</button>
+    </div>
+
+    <!-- Slide 4 (no) -->
+    <div id="slide4" class="slide">
+        <div class="box">patti thirich poda</div>
+        <button onclick="goBack(2)">previous slide</button>
+    </div>
+
+    <!-- Slide 5 (next from heheh) -->
+    <div id="slide5" class="slide">
+        <div class="box baby-yellow">happy new year my shuttumani i love you sosososoooo much</div>
+        <button onclick="showSlide(6)">next</button>
+    </div>
+
+    <!-- Slide 6 (two boxes) -->
+    <div id="slide6" class="slide">
+        <div style="display: flex; gap: 50px;">
+            <div class="box" onclick="showSlide(8)">forever</div>
+            <div class="box" onclick="showSlide(7)">FOREVER</div>
+        </div>
+    </div>
+
+    <!-- Slide 7 (FOREVER) -->
+    <div id="slide7" class="slide">
+        <div class="box">WILL YOU MARRY ME SHUTTU?</div>
+        <div>
+            <button onclick="showSlide(9)">yes</button>
+            <button onclick="showSlide(9)">YES!</button>
+        </div>
+    </div>
+
+    <!-- Slide 8 (forever) -->
+    <div id="slide8" class="slide">
+        <div class="box">CAN I BE YOUR SUNDHARI KUTTY FOREVER?</div>
+        <div>
+            <button onclick="showSlide(9)">yes</button>
+            <button onclick="showSlide(9)">YES!</button>
+        </div>
+    </div>
+
+    <!-- Slide 9 (mwah) -->
+    <div id="slide9" class="slide">
+        <div class="box" style="font-size: 60px;">mwahhhhhhhhh</div>
+        <div class="kisses">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+            <img src="https://media.tenor.com/images/0b6b1b9b7a9d0e0b1e0f0b0e0f0b0e0f/tenor.gif" alt="kiss">
+        </div>
+        <button onclick="showSlide(10)">pinney...</button>
+    </div>
+
+    <!-- Slide 10 (final) -->
+    <div id="slide10" class="slide">
+        <div class="box">i'm so happy i met u shuttu i love you so much idk how to code and stuff but :) thats it</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        let particles = [];
+
+        const initialFireworks = [
+  [{x: 27, y: 100, vx: -4.459434564794374, vy: -4.176566298749397, size: 4.222003234003028, color: '#e0ffff', life: 65, maxLife: 65}, {x: 27, y: 100, vx: -3.5450300782376516, vy: -3.895519979328616, size: 3.8060561871499408, color: '#e0ffff', life: 72, maxLife: 72}, {x: 27, y: 100, vx: -5.255782638020512, vy: -4.7652579782850255, size: 2.834572124691988, color: '#ffffff', life: 70, maxLife: 70}, {x: 27, y: 100, vx: -4.486314140770803, vy: -5.6690455698961735, size: 3.00978363533788, color: '#ffffff', life: 84, maxLife: 84}, {x: 27, y: 100, vx: 2.7186344341448905, vy: -2.680095060056106, size: 4.189195360081454, color: '#e0ffff', life: 67, maxLife: 67}, {x: 27, y: 100, vx: 5.606170377971968, vy: -6.668864981740552, size: 3.855559257092738, color: '#f0f8ff', life: 96, maxLife: 96}, {x: 27, y: 100, vx: 2.292367066300159, vy: -3.0716217157279657, size: 4.955664561982273, color: '#ffffff', life: 66, maxLife: 66}, {x: 27, y: 100, vx: 3.4548971966331687, vy: -3.045453738552754, size: 3.0658121006825647, color: '#e0ffff', life: 77, maxLife: 77}, {x: 27, y: 100, vx: -5.160227354521986, vy: -5.066832691643948, size: 3.602419631089124, color: '#ffffff', life: 70, maxLife: 70}, {x: 27, y: 100, vx: 3.4948487627078704, vy: -4.13873807297944, size: 2.658845521910807, color: '#f0f8ff', life: 63, maxLife: 63}, {x: 27, y: 100, vx: -2.37039802376964, vy: -2.6452673813508403, size: 2.6329485307589793, color: '#e0ffff', life: 80, maxLife: 80}, {x: 27, y: 100, vx: 2.8496296563904937, vy: -3.013386231532721, size: 2.428614771326188, color: '#ffffff', life: 75, maxLife: 75}, {x: 27, y: 100, vx: 5.057598002266537, vy: -4.837397373952484, size: 3.750598774836969, color: '#f0f8ff', life: 74, maxLife: 74}, {x: 27, y: 100, vx: -5.122846789628194, vy: -6.6020858607965645, size: 4.583308728999997, color: '#ffffff', life: 100, maxLife: 100}, {x: 27, y: 100, vx: 2.8305109709803653, vy: -2.5182456064019245, size: 3.787665285083384, color: '#f0f8ff', life: 93, maxLife: 93}, {x: 27, y: 100, vx: 3.0696479838710187, vy: -3.2224044800316083, size: 2.34365522895106, color: '#e0ffff', life: 77, maxLife: 77}, {x: 27, y: 100, vx: -4.749989822853157, vy: -4.38053790725838, size: 2.0097359483051878, color: '#e0ffff', life: 76, maxLife: 76}, {x: 27, y: 100, vx: 6.504478864502182, vy: -4.960641634251435, size: 3.875900580699253, color: '#e0ffff', life: 92, maxLife: 92}, {x: 27, y: 100, vx: 3.819895390137422, vy: -4.505753119925475, size: 4.335879435891675, color: '#e0ffff', life: 60, maxLife: 60}, {x: 27, y: 100, vx: -4.375743625112362, vy: -4.154855867643462, size: 4.955964136831437, color: '#f0f8ff', life: 75, maxLife: 75}, {x: 27, y: 100, vx: 2.5691423756924547, vy: -1.8618216791906372, size: 3.4579713899498414, color: '#ffffff', life: 94, maxLife: 94}, {x: 27, y: 100, vx: -4.310705911691073, vy: -5.164206682586525, size: 2.7951698868201773, color: '#e0ffff', life: 87, maxLife: 87}, {x: 27, y: 100, vx: 6.862387638491382, vy: -6.30230781202687, size: 4.138846918457365, color: '#f0f8ff', life: 83, maxLife: 83}, {x: 27, y: 100, vx: -3.7787809723785855, vy: -3.339182013685884, size: 3.014256686442366, color: '#e0ffff', life: 95, maxLife: 95}, {x: 27, y: 100, vx: -2.593621475128195, vy: -3.073611251330114, size: 2.686825351433463, color: '#ffffff', life: 81, maxLife: 81}, {x: 27, y: 100, vx: 2.044130231383055, vy: -2.022421369410242, size: 2.396935546175075, color: '#e0ffff', life: 96, maxLife: 96}, {x: 27, y: 100, vx: 4.333629813300231, vy: -3.4088772151134346, size: 2.29079244268647, color: '#f0f8ff', life: 82, maxLife: 82}, {x: 27, y: 100, vx: 3.645585993378383, vy: -3.950499755871074, size: 4.9524956340978985, color: '#ffffff', life: 63, maxLife: 63}, {x: 27, y: 100, vx: 3.378406907050847, vy: -3.247496101008825, size: 2.5706267253224344, color: '#f0f8ff', life: 68, maxLife: 68}, {x: 27, y: 100, vx: -3.360878295043646, vy: -4.311847814931316, size: 3.3293922351603706, color: '#e0ffff', life: 66, maxLife: 66}, {x: 27, y: 100, vx: 2.6421918784906, vy: -2.615511503462457, size: 4.779100949024382, color: '#ffffff', life: 70, maxLife: 70}, {x: 27, y: 100, vx: 3.5986210445882496, vy: -4.2093040251241876, size: 2.4939113642045805, color: '#ffffff', life: 84, maxLife: 84}, {x: 27, y: 100, vx: -3.408606942045167, vy: -2.9665483812059046, size: 4.87195292257902, color: '#e0ffff', life: 91, maxLife: 91}, {x: 27, y: 100, vx: 2.4062031883455037, vy: -2.7021425059774753, size: 3.626585604122823, color: '#e0ffff', life: 80, maxLife: 80}, {x: 27, y: 100, vx: 2.3037024234530175, vy: -2.5430983314907016, size: 2.4722981838184497, color: '#e0ffff', life: 65, maxLife: 65}, {x: 27, y: 100, vx: -4.472449412535291, vy: -6.187676871527995, size: 3.211326653954832, color: '#e0ffff', life: 75, maxLife: 75}, {x: 27, y: 100, vx: -3.5211458429361735, vy: -4.587344880092235, size: 3.6956807715322686, color: '#f0f8ff', life: 76, maxLife: 76}, {x: 27, y: 100, vx: -3.060644900967563, vy: -2.6996067559223174, size: 4.015070668879914, color: '#f0f8ff', life: 89, maxLife: 89}, {x: 27, y: 100, vx: -3.5936144735021687, vy: -3.2102345367784433, size: 4.9953633225633265, color: '#ffffff', life: 64, maxLife: 64}, {x: 27, y: 100, vx: -4.160307474010688, vy: -3.89985981231658, size: 2.2063739421800577, color: '#ffffff', life: 83, maxLife: 83}, {x: 27, y: 100, vx: 3.0623106356320324, vy: -2.8919150804778058, size: 4.951559930754447, color: '#e0ffff', life: 93, maxLife: 93}, {x: 27, y: 100, vx: -2.288944920104842, vy: -2.1640485324609067, size: 4.816790011781311, color: '#ffffff', life: 76, maxLife: 76}, {x: 27, y: 100, vx: 2.074768560459072, vy: -2.23754918245461, size: 3.8144894810906718, color: '#e0ffff', life: 81, maxLife: 81}, {x: 27, y: 100, vx: -2.9655083966439957, vy: -2.801478916501696, size: 4.716009473237969, color: '#ffffff', life: 65, maxLife: 65}, {x: 27, y: 100, vx: -5.134856854078227, vy: -4.235067021850286, size: 2.392458982105107, color: '#f0f8ff', life: 70, maxLife: 70}, {x: 27, y: 100, vx: -5.067559371085346, vy: -3.9911426347586776, size: 2.225731580221301, color: '#e0ffff', life: 69, maxLife: 69}, {x: 27, y: 100, vx: 4.742120042597046, vy: -3.5936416039873436, size: 2.382336557846416, color: '#f0f8ff', life: 83, maxLife: 83}, {x: 27, y: 100, vx: 6.258757351677816, vy: -6.488867046016606, size: 2.630229615019262, color: '#ffffff', life: 66, maxLife: 66}, {x: 27, y: 100, vx: 3.4965085878323245, vy: -4.061921806482244, size: 4.248432833430618, color: '#ffffff', life: 70, maxLife: 70}, {x: 27, y: 100, vx: 6.638845072268404, vy: -4.782402948528707, size: 4.209693415265246, color: '#f0f8ff', life: 86, maxLife: 86}],
+  [{x: 37, y: 100, vx: 4.342253715601824, vy: -5.888128134014315, size: 2.6673011526369934, color: '#f0f8ff', life: 82, maxLife: 82}, {x: 37, y: 100, vx: -3.6012586671583136, vy: -2.607097794207265, size: 2.579389364983126, color: '#f0f8ff', life: 77, maxLife: 77}, {x: 37, y: 100, vx: -6.476614204457572, vy: -5.766261410221749, size: 3.1990351530801826, color: '#e0ffff', life: 81, maxLife: 81}, {x: 37, y: 100, vx: 4.871165461990597, vy: -5.016761142002428, size: 4.887602947284666, color: '#f0f8ff', life: 62, maxLife: 62}, {x: 37, y: 100, vx: 2.3699116673077607, vy: -2.2522354742225987, size: 3.81862655991843, color: '#e0ffff', life: 67, maxLife: 67}, {x: 37, y: 100, vx: -3.649254351542104, vy: -3.8364869810582536, size: 2.0050738346558883, color: '#e0ffff', life: 72, maxLife: 72}, {x: 37, y: 100, vx: 2.862265301760404, vy: -3.22209424750958, size: 2.941746935175079, color: '#ffffff', life: 79, maxLife: 79}, {x: 37, y: 100, vx: -4.297420575322966, vy: -4.346270867213537, size: 3.663237433000381, color: '#ffffff', life: 86, maxLife: 86}, {x: 37, y: 100, vx: 4.43445817854136, vy: -4.0521415086218475, size: 3.707315764597428, color: '#f0f8ff', life: 95, maxLife: 95}, {x: 37, y: 100, vx: -4.916377610829299, vy: -5.944698662108493, size: 3.8199847114392878, color: '#f0f8ff', life: 89, maxLife: 89}, {x: 37, y: 100, vx: 4.031789303182811, vy: -4.209761493797169, size: 4.879496011049109, color: '#e0ffff', life: 70, maxLife: 70}, {x: 37, y: 100, vx: 4.2345081229495, vy: -4.856531737022968, size: 2.280161600226688, color: '#ffffff', life: 79, maxLife: 79}, {x: 37, y: 100, vx: -2.5497263665048933, vy: -2.602726713919972, size: 3.4254090326564155, color: '#ffffff', life: 89, maxLife: 89}, {x: 37, y: 100, vx: -3.8476245015177555, vy: -3.945051050922456, size: 3.483131507031311, color: '#ffffff', life: 69, maxLife: 69}, {x: 37, y: 100, vx: 3.709641845843517, vy: -5.123734539921065, size: 2.319761889690617, color: '#f0f8ff', life: 74, maxLife: 74}, {x: 37, y: 100, vx: 3.1987997646670725, vy: -2.217144481770291, size: 2.747594838979915, color: '#ffffff', life: 89, maxLife: 89}, {x: 37, y: 100, vx: 2.4975279096869007, vy: -2.593067927346206, size: 2.9518938723960426, color: '#f0f8ff', life: 99, maxLife: 99}, {x: 37, y: 100, vx: -6.08484081443799, vy: -6.116052618268283, size: 3.3377408362301013, color: '#ffffff', life: 90, maxLife: 90}, {x: 37, y: 100, vx: 4.183007845677149, vy: -3.461767431111281, size: 4.333024506001915, color: '#f0f8ff', life: 100, maxLife: 100}, {x: 37, y: 100, vx: 2.885865156489218, vy: -2.6429442164282864, size: 3.007542609863942, color: '#e0ffff', life: 65, maxLife: 65}, {x: 37, y: 100, vx: 2.2790071249898083, vy: -2.764332447437791, size: 2.1926865521416343, color: '#f0f8ff', life: 81, maxLife: 81}, {x: 37, y: 100, vx: -4.0299410070692225, vy: -4.0372297491982545, size: 4.71451543502053, color: '#e0ffff', life: 61, maxLife: 61}, {x: 37, y: 100, vx: -6.00347319965665, vy: -4.354341552114262, size: 3.055276408015474, color: '#f0f8ff', life: 86, maxLife: 86}, {x: 37, y: 100, vx: 4.5426453228235815, vy: -4.81370774707866, size: 3.4646884326507514, color: '#f0f8ff', life: 87, maxLife: 87}, {x: 37, y: 100, vx: 3.767292762731877, vy: -4.412746527317576, size: 4.172544132881866, color: '#f0f8ff', life: 68, maxLife: 68}, {x: 37, y: 100, vx: 6.003732083198081, vy: -6.140596153991633, size: 3.988999270508484, color: '#ffffff', life: 87, maxLife: 87}, {x: 37, y: 100, vx: -2.503840701759718, vy: -2.419832170452247, size: 2.6349808526344445, color: '#f0f8ff', life: 81, maxLife: 81}, {x: 37, y: 100, vx: 4.800999459038365, vy: -5.714731262311018, size: 2.7568145953471417, color: '#ffffff', life: 90, maxLife: 90}, {x: 37, y: 100, vx: 2.110290899691863, vy: -1.9528482044136992, size: 3.950432279749625, color: '#e0ffff', life: 62, maxLife: 62}, {x: 37, y: 100, vx: -5.9192015588095135, vy: -4.054444324066435, size: 2.457147037354371, color: '#ffffff', life: 90, maxLife: 90}, {x: 37, y: 100, vx: -4.79753104787916, vy: -5.051061098184709, size: 4.300694295068722, color: '#ffffff', life: 98, maxLife: 98}, {x: 37, y: 100, vx: -4.868214066441753, vy: -4.994662655647536, size: 4.8941623191022625, color: '#ffffff', life: 97, maxLife: 97}, {x: 37, y: 100, vx: 1.9445536704813817, vy: -2.488076223899913, size: 3.1899633245498817, color: '#e0ffff', life: 72, maxLife: 72}, {x: 37, y: 100, vx: 2.4796550828978536, vy: -1.9371003979369799, size: 4.3174426548536715, color: '#e0ffff', life: 98, maxLife: 98}, {x: 37, y: 100, vx: 5.840884518368101, vy: -4.263476520350511, size: 3.598235735931501, color: '#e0ffff', life: 83, maxLife: 83}, {x: 37, y: 100, vx: -2.410140111396399, vy: -2.2030539574003147, size: 3.470605114971225, color: '#f0f8ff', life: 83, maxLife: 83}, {x: 37, y: 100, vx: 5.139580627031459, vy: -4.425124684755601, size: 4.201385912040175, color: '#e0ffff', life: 77, maxLife: 77}],
+  [{x: 71, y: 100, vx: 5.0269284468145, vy: -5.287160973591763, size: 2.9669137489433544, color: '#ffffff', life: 65, maxLife: 65}, {x: 71, y: 100, vx: 3.05439825780534, vy: -3.2027655750674833, size: 4.004565411336481, color: '#f0f8ff', life: 61, maxLife: 61}, {x: 71, y: 100, vx: -3.6988427330095277, vy: -3.746268445993656, size: 2.7750572265760343, color: '#f0f8ff', life: 98, maxLife: 98}, {x: 71, y: 100, vx: -4.374746919344245, vy: -5.66586378142117, size: 2.256838885874064, color: '#e0ffff', life: 86, maxLife: 86}, {x: 71, y: 100, vx: 4.362656759030606, vy: -4.185089586554998, size: 3.4724640052357585, color: '#ffffff', life: 65, maxLife: 65}, {x: 71, y: 100, vx: -3.0554574850610785, vy: -3.385298938188019, size: 3.107061351983111, color: '#e0ffff', life: 93, maxLife: 93}, {x: 71, y: 100, vx: 4.045487928394953, vy: -3.1749720356885383, size: 3.3612357885595356, color: '#f0f8ff', life: 76, maxLife: 76}, {x: 71, y: 100, vx: -3.1808027603572255, vy: -3.2060463355930855, size: 4.852632681180304, color: '#e0ffff', life: 71, maxLife: 71}, {x: 71, y: 100, vx: -3.0301717228460565, vy: -2.865288717829586, size: 4.280623686119248, color: '#e0ffff', life: 78, maxLife: 78}, {x: 71, y: 100, vx: -6.709978246488566, vy: -5.592495232213392, size: 2.9068027663413067, color: '#e0ffff', life: 94, maxLife: 94}, {x: 71, y: 100, vx: -2.050696451740134, vy: -2.2979420209918406, size: 4.832268844387222, color: '#e0ffff', life: 91, maxLife: 91}, {x: 71, y: 100, vx: -1.9401060386119542, vy: -2.3898280992376253, size: 3.022117797680877, color: '#ffffff', life: 76, maxLife: 76}, {x: 71, y: 100, vx: 5.712904535069441, vy: -5.535315362431254, size: 2.2222465107669196, color: '#e0ffff', life: 63, maxLife: 63}, {x: 71, y: 100, vx: 2.931355538375414, vy: -2.1743499398085624, size: 2.7445728656303485, color: '#e0ffff', life: 86, maxLife: 86}, {x: 71, y: 100, vx: -4.939913344160335, vy: -4.465226435448431, size: 3.3515433946662627, color: '#f0f8ff', life: 79, maxLife: 79}, {x: 71, y: 100, vx: -6.507105360424279, vy: -5.704054387747246, size: 3.828892736735391, color: '#e0ffff', life: 66, maxLife: 66}, {x: 71, y: 100, vx: -5.113555418987298, vy: -6.161935520110548, size: 2.4711712801426313, color: '#ffffff', life: 95, maxLife: 95}, {x: 71, y: 100, vx: -1.8426695229922883, vy: -2.386575511801301, size: 2.8737778670930827, color: '#ffffff', life: 78, maxLife: 78}, {x: 71, y: 100, vx: -5.219818546130726, vy: -5.189687834254379, size: 4.771733133447646, color: '#e0ffff', life: 97, maxLife: 97}, {x: 71, y: 100, vx: -5.450441707681136, vy: -4.727524297026165, size: 3.9429041702074423, color: '#f0f8ff', life: 69, maxLife: 69}, {x: 71, y: 100, vx: -1.9802073402094469, vy: -2.5132503735861342, size: 3.707621147957277, color: '#f0f8ff', life: 88, maxLife: 88}, {x: 71, y: 100, vx: 2.685897503147355, vy: -2.9396330811717446, size: 3.501416531353777, color: '#f0f8ff', life: 88, maxLife: 88}, {x: 71, y: 100, vx: -1.8944329139012748, vy: -2.1567562248803336, size: 2.7511037072360116, color: '#ffffff', life: 74, maxLife: 74}, {x: 71, y: 100, vx: 6.633471012846167, vy: -6.902059551557411, size: 4.998717250632354, color: '#e0ffff', life: 77, maxLife: 77}, {x: 71, y: 100, vx: -4.758060374189594, vy: -4.3376435810980185, size: 3.3266882132606086, color: '#f0f8ff', life: 71, maxLife: 71}, {x: 71, y: 100, vx: 5.834219214177737, vy: -7.1112220807254225, size: 3.410031184881055, color: '#f0f8ff', life: 81, maxLife: 81}, {x: 71, y: 100, vx: -2.7647985771548105, vy: -3.1681617782518323, size: 3.4864070628930133, color: '#e0ffff', life: 85, maxLife: 85}, {x: 71, y: 100, vx: -5.359552465353305, vy: -4.864433799163236, size: 2.969821358827984, color: '#f0f8ff', life: 92, maxLife: 92}, {x: 71, y: 100, vx: 4.242207179379525, vy: -5.219103093233425, size: 2.1626122561301857, color: '#e0ffff', life: 83, maxLife: 83}, {x: 71, y: 100, vx: -4.487828779513569, vy: -3.6851341956043524, size: 2.8011687148187976, color: '#ffffff', life: 78, maxLife: 78}, {x: 71, y: 100, vx: -4.050034849358437, vy: -4.462651009496837, size: 3.826615001245895, color: '#ffffff', life: 70, maxLife: 70}, {x: 71, y: 100, vx: -2.6121389611919743, vy: -2.8858821880600343, size: 4.524217044851106, color: '#ffffff', life: 89, maxLife: 89}, {x: 71, y: 100, vx: -6.130234796485578, vy: -6.789963382385093, size: 2.875584680785358, color: '#e0ffff', life: 77, maxLife: 77}, {x: 71, y: 100, vx: -3.6363270224736266, vy: -3.598662864705027, size: 2.4339259054568263, color: '#ffffff', life: 98, maxLife: 98}, {x: 71, y: 100, vx: 4.644887153081139, vy: -3.6720091374516866, size: 4.370018546009341, color: '#f0f8ff', life: 81, maxLife: 81}, {x: 71, y: 100, vx: 5.754749973291418, vy: -5.238653031694771, size: 2.8956675493153017, color: '#e0ffff', life: 97, maxLife: 97}, {x: 71, y: 100, vx: -5.9707643592066075, vy: -6.088134961617631, size: 3.0353718250790225, color: '#e0ffff', life: 94, maxLife: 94}, {x: 71, y: 100, vx: 4.116363977979683, vy: -4.183624761521026, size: 2.716416632498748, color: '#f0f8ff', life: 74, maxLife: 74}, {x: 71, y: 100, vx: -5.230467698803904, vy: -5.3654206154153785, size: 4.740290503458878, color: '#f0f8ff', life: 84, maxLife: 84}, {x: 71, y: 100, vx: 6.649980517619983, vy: -5.125157907598547, size: 4.894473315112731, color: '#ffffff', life: 92, maxLife: 92}, {x: 71, y: 100, vx: -5.4675148986867725, vy: -6.670381972559173, size: 2.299135093225935, color: '#f0f8ff', life: 60, maxLife: 60}, {x: 71, y: 100, vx: 4.7137015812578555, vy: -4.213736918791755, size: 3.408471802954196, color: '#f0f8ff', life: 81, maxLife: 81}, {x: 71, y: 100, vx: -4.308793089839074, vy: -4.184933100092336, size: 4.023072485462029, color: '#e0ffff', life: 84, maxLife: 84}, {x: 71, y: 100, vx: 6.111572300902808, vy: -5.788516708595018, size: 3.62304803809298, color: '#e0ffff', life: 64, maxLife: 64}, {x: 71, y: 100, vx: -3.1558670845907177, vy: -2.6187050175625397, size: 2.271137992306906, color: '#ffffff', life: 100, maxLife: 100}, {x: 71, y: 100, vx: -4.046050245702217, vy: -4.42928980217443, size: 2.0868417481927044, color: '#f0f8ff', life: 63, maxLife: 63}, {x: 71, y: 100, vx: -3.0145958298653346, vy: -3.2130332678843643, size: 3.6977841857478104, color: '#ffffff', life: 70, maxLife: 70}, {x: 71, y: 100, vx: -2.818540700186866, vy: -2.8980830887078506, size: 3.493001757103853, color: '#e0ffff', life: 69, maxLife: 69}, {x: 71, y: 100, vx: -3.090309260757569, vy: -3.1242079295333003, size: 4.696725595100963, color: '#f0f8ff', life: 78, maxLife: 78}],
+  [{x: 30, y: 100, vx: 3.534222412696527, vy: -3.9762674769875597, size: 3.272926815382693, color: '#f0f8ff', life: 89, maxLife: 89}, {x: 30, y: 100, vx: -4.733784417826432, vy: -5.345071282381928, size: 2.711617105782724, color: '#e0ffff', life: 82, maxLife: 82}, {x: 30, y: 100, vx: -5.146529778945441, vy: -5.1211684150926535, size: 3.974689447786042, color: '#f0f8ff', life: 60, maxLife: 60}, {x: 30, y: 100, vx: 4.580594580848129, vy: -3.4946171582854215, size: 3.8192194792294236, color: '#f0f8ff', life: 78, maxLife: 78}, {x: 30, y: 100, vx: 4.552085473164984, vy: -4.529400038778384, size: 2.570395967831265, color: '#f0f8ff', life: 68, maxLife: 68}, {x: 30, y: 100, vx: 5.241215557372548, vy: -4.168078636575813, size: 3.3224695704884346, color: '#e0ffff', life: 83, maxLife: 83}, {x: 30, y: 100, vx: -4.121274051034667, vy: -5.417415809812718, size: 2.5269202113329197, color: '#ffffff', life: 94, maxLife: 94}, {x: 30, y: 100, vx: 5.210415469301428, vy: -5.004870965109921, size: 2.4936332611062397, color: '#f0f8ff', life: 78, maxLife: 78}, {x: 30, y: 100, vx: -4.664555789266126, vy: -5.909475743044026, size: 2.422271045017648, color: '#ffffff', life: 85, maxLife: 85}, {x: 30, y: 100, vx: -6.5841385659565494, vy: -6.551493162953995, size: 2.0417559653027038, color: '#e0ffff', life: 67, maxLife: 67}, {x: 30, y: 100, vx: 4.0831667096697615, vy: -3.948322981356913, size: 4.467251903680323, color: '#f0f8ff', life: 66, maxLife: 66}, {x: 30, y: 100, vx: 4.645730192430564, vy: -5.532388303509064, size: 2.9840188454521277, color: '#e0ffff', life: 74, maxLife: 74}, {x: 30, y: 100, vx: -4.839244136741702, vy: -4.959836222789702, size: 3.947718338853773, color: '#ffffff', life: 68, maxLife: 68}, {x: 30, y: 100, vx: 1.7775794199762052, vy: -1.8464312894136699, size: 2.7044000972939872, color: '#e0ffff', life: 68, maxLife: 68}, {x: 30, y: 100, vx: 3.37118319815424, vy: -3.833950812691005, size: 3.6205774862869102, color: '#e0ffff', life: 69, maxLife: 69}, {x: 30, y: 100, vx: 5.8850646271428335, vy: -5.798017009974279, size: 4.817159197140966, color: '#f0f8ff', life: 62, maxLife: 62}, {x: 30, y: 100, vx: -4.222677171214664, vy: -4.258562616396648, size: 3.0880581162725673, color: '#e0ffff', life: 83, maxLife: 83}, {x: 30, y: 100, vx: -4.976407780611682, vy: -4.007639980661575, size: 2.5694256864832385, color: '#ffffff', life: 89, maxLife: 89}, {x: 30, y: 100, vx: 2.094150754653057, vy: -2.8126671238893253, size: 2.151735531988619, color: '#f0f8ff', life: 75, maxLife: 75}, {x: 30, y: 100, vx: -6.638898006514696, vy: -6.740947120632272, size: 3.662623365383387, color: '#e0ffff', life: 73, maxLife: 73}, {x: 30, y: 100, vx: 4.691272915777246, vy: -5.858619191742139, size: 3.7879449055232604, color: '#f0f8ff', life: 69, maxLife: 69}, {x: 30, y: 100, vx: 6.045823761691086, vy: -5.0217168842994155, size: 4.5993436655204025, color: '#ffffff', life: 60, maxLife: 60}, {x: 30, y: 100, vx: 3.8290397369100995, vy: -2.7680456824227044, size: 2.79610252497492, color: '#ffffff', life: 86, maxLife: 86}, {x: 30, y: 100, vx: -4.507659839351576, vy: -4.560772922692099, size: 3.539713872827575, color: '#ffffff', life: 88, maxLife: 88}, {x: 30, y: 100, vx: -4.730755487862038, vy: -4.470257505634355, size: 4.600942723279514, color: '#e0ffff', life: 79, maxLife: 79}, {x: 30, y: 100, vx: -4.54346099206687, vy: -3.7999521315958456, size: 3.2048517635376816, color: '#e0ffff', life: 66, maxLife: 66}, {x: 30, y: 100, vx: -4.6102177695207045, vy: -3.296867202847681, size: 3.82489227090032, color: '#ffffff', life: 68, maxLife: 68}, {x: 30, y: 100, vx: 3.2650825430350925, vy: -2.883289472817952, size: 4.983883267582771, color: '#e0ffff', life: 78, maxLife: 78}, {x: 30, y: 100, vx: -3.975737120722276, vy: -4.122765898168763, size: 4.558378211886725, color: '#e0ffff', life: 95, maxLife: 95}, {x: 30, y: 100, vx: -4.326701721103873, vy: -4.353014255358808, size: 3.0167948565055256, color: '#f0f8ff', life: 85, maxLife: 85}, {x: 30, y: 100, vx: -3.0705231122974346, vy: -3.905937951030037, size: 3.1229030703066103, color: '#ffffff', life: 90, maxLife: 90}, {x: 30, y: 100, vx: -2.5695874543985706, vy: -1.9024504357802683, size: 4.216387995466147, color: '#ffffff', life: 95, maxLife: 95}, {x: 30, y: 100, vx: 2.649045677367163, vy: -2.3922506226878784, size: 3.2324258987664747, color: '#e0ffff', life: 87, maxLife: 87}, {x: 30, y: 100, vx: 5.9562588019022975, vy: -5.692161007430991, size: 3.054938557079447, color: '#e0ffff', life: 92, maxLife: 92}, {x: 30, y: 100, vx: -3.0296944953235783, vy: -2.404174482608975, size: 4.536120255804035, color: '#f0f8ff', life: 67, maxLife: 67}, {x: 30, y: 100, vx: 5.200117060220118, vy: -5.74769428868381, size: 4.923639806377125, color: '#e0ffff', life: 99, maxLife: 99}, {x: 30, y: 100, vx: 4.806575470660832, vy: -4.996623672714842, size: 4.080413563566976, color: '#ffffff', life: 71, maxLife: 71}, {x: 30, y: 100, vx: 3.417743170804635, vy: -2.9087628710816094, size: 2.544216674637706, color: '#ffffff', life: 96, maxLife: 96}, {x: 30, y: 100, vx: 3.832357733789139, vy: -5.5030539650675525, size: 2.275273049163336, color: '#e0ffff', life: 73, maxLife: 73}, {x: 30, y: 100, vx: -3.4397931445849776, vy: -3.2407099701599384, size: 2.9731486762352795, color: '#e0ffff', life: 98, maxLife: 98}, {x: 30, y: 100, vx: -1.9211007733390482, vy: -2.450116598461906, size: 4.021906131839339, color: '#f0f8ff', life: 88, maxLife: 88}, {x: 30, y: 100, vx: -4.621098419431356, vy: -4.226048818682049, size: 4.264829431005112, color: '#ffffff', life: 82, maxLife: 82}, {x: 30, y: 100, vx: 3.3971552334966693, vy: -3.699765917771441, size: 4.001397676209049, color: '#ffffff', life: 74, maxLife: 74}, {x: 30, y: 100, vx: -3.72332878158307, vy: -3.29660242217992, size: 2.6337019376609367, color: '#ffffff', life: 76, maxLife: 76}, {x: 30, y: 100, vx: -2.677784893382765, vy: -3.070197801107824, size: 2.387557105277645, color: '#e0ffff', life: 74, maxLife: 74}, {x: 30, y: 100, vx: 4.534556037019865, vy: -3.3161905575406445, size: 4.585293086067765, color: '#ffffff', life: 87, maxLife: 87}, {x: 30, y: 100, vx: 2.424525263824075, vy: -2.137845223864283, size: 3.720199042657529, color: '#e0ffff', life: 100, maxLife: 100}],
+  [{x: 38, y: 100, vx: -4.295210479345704, vy: -4.268297885932253, size: 3.380290705681426, color: '#e0ffff', life: 83, maxLife: 83}, {x: 38, y: 100, vx: -2.6766819982264116, vy: -2.4361481015761495, size: 3.571887629001895, color: '#f0f8ff', life: 79, maxLife: 79}, {x: 38, y: 100, vx: 4.428232309294981, vy: -4.138821520043932, size: 3.899674000904559, color: '#e0ffff', life: 92, maxLife: 92}, {x: 38, y: 100, vx: -3.0822960924335203, vy: -3.284355433335047, size: 3.9363289285086913, color: '#ffffff', life: 75, maxLife: 75}, {x: 38, y: 100, vx: -2.175852573992627, vy: -2.0764154504459706, size: 4.277457140136711, color: '#ffffff', life: 71, maxLife: 71}, {x: 38, y: 100, vx: -6.102274238113838, vy: -5.953166651873043, size: 3.7384042691194694, color: '#e0ffff', life: 96, maxLife: 96}, {x: 38, y: 100, vx: -5.461730589282764, vy: -5.433276706456315, size: 2.9484166834717405, color: '#f0f8ff', life: 64, maxLife: 64}, {x: 38, y: 100, vx: 4.079367234672343, vy: -4.017409981856582, size: 3.05582666786023, color: '#ffffff', life: 79, maxLife: 79}, {x: 38, y: 100, vx: -3.1354455340109646, vy: -3.519326643245713, size: 3.9339994087275123, color: '#ffffff', life: 99, maxLife: 99}, {x: 38, y: 100, vx: 4.1741026488062865, vy: -5.1714640611866285, size: 4.2167631364437215, color: '#ffffff', life: 88, maxLife: 88}, {x: 38, y: 100, vx: -5.797748387792162, vy: -5.872933371792907, size: 3.504101905618483, color: '#ffffff', life: 88, maxLife: 88}, {x: 38, y: 100, vx: -2.799405578779642, vy: -2.620951247082844, size: 3.513647004502872, color: '#ffffff', life: 62, maxLife: 62}, {x: 38, y: 100, vx: -2.9165095188232213, vy: -3.0181904153435437, size: 2.4762386239446244, color: '#f0f8ff', life: 78, maxLife: 78}, {x: 38, y: 100, vx: 3.939369595510614, vy: -2.914085034329091, size: 3.8926597233259383, color: '#f0f8ff', life: 64, maxLife: 64}, {x: 38, y: 100, vx: -3.3957094868396727, vy: -2.9895361333608164, size: 4.554698779953213, color: '#e0ffff', life: 69, maxLife: 69}, {x: 38, y: 100, vx: -3.4437712967836673, vy: -3.133202297405267, size: 4.903089523078234, color: '#e0ffff', life: 85, maxLife: 85}, {x: 38, y: 100, vx: -2.7259610325137307, vy: -2.575101246994349, size: 3.9304797900839583, color: '#f0f8ff', life: 68, maxLife: 68}, {x: 38, y: 100, vx: 5.2963380625536605, vy: -5.0275959637623036, size: 3.5791800192025223, color: '#e0ffff', life: 87, maxLife: 87}, {x: 38, y: 100, vx: -3.256579616495475, vy: -4.761952438793602, size: 3.0251970353946445, color: '#f0f8ff', life: 72, maxLife: 72}, {x: 38, y: 100, vx: -2.484853190180096, vy: -3.3065594674613084, size: 2.3034222910036823, color: '#e0ffff', life: 93, maxLife: 93}, {x: 38, y: 100, vx: 2.0105426900068544, vy: -1.8335460449915242, size: 3.130159612467574, color: '#ffffff', life: 71, maxLife: 71}, {x: 38, y: 100, vx: 5.902859801460472, vy: -4.612927781408073, size: 3.3130202154150403, color: '#f0f8ff', life: 83, maxLife: 83}, {x: 38, y: 100, vx: -4.211436106014722, vy: -4.300647199584696, size: 4.245609554286309, color: '#f0f8ff', life: 74, maxLife: 74}, {x: 38, y: 100, vx: 3.820824887865784, vy: -4.084783463011756, size: 4.505340178177122, color: '#f0f8ff', life: 96, maxLife: 96}, {x: 38, y: 100, vx: -5.846745150300416, vy: -5.657193959085783, size: 3.582379365384448, color: '#ffffff', life: 72, maxLife: 72}, {x: 38, y: 100, vx: -4.452177308903787, vy: -5.49897373359477, size: 4.622350835156711, color: '#e0ffff', life: 66, maxLife: 66}, {x: 38, y: 100, vx: -4.876440144678315, vy: -4.039053380910986, size: 2.4809370027361357, color: '#f0f8ff', life: 92, maxLife: 92}, {x: 38, y: 100, vx: 2.524631337373817, vy: -2.3014933077335953, size: 3.3533839706621267, color: '#f0f8ff', life: 61, maxLife: 61}, {x: 38, y: 100, vx: -3.5080133087142644, vy: -3.492953597070636, size: 2.244816311633125, color: '#ffffff', life: 61, maxLife: 61}, {x: 38, y: 100, vx: 2.7495801700037683, vy: -3.0589870306755103, size: 2.43814792046546, color: '#ffffff', life: 78, maxLife: 78}, {x: 38, y: 100, vx: 5.607117050539291, vy: -6.256593425363957, size: 3.407330381466481, color: '#e0ffff', life: 60, maxLife: 60}, {x: 38, y: 100, vx: -4.541490771409098, vy: -4.835069206872428, size: 4.820677848023953, color: '#e0ffff', life: 93, maxLife: 93}, {x: 38, y: 100, vx: -4.100983351586878, vy: -3.1344105318937765, size: 2.715318510379468, color: '#e0ffff', life: 99, maxLife: 99}, {x: 38, y: 100, vx: 3.2325293349866056, vy: -3.9765988747736194, size: 2.0493060566176835, color: '#e0ffff', life: 96, maxLife: 96}, {x: 38, y: 100, vx: -2.5446422429445725, vy: -3.1040431099374794, size: 2.7216927164196307, color: '#f0f8ff', life: 71, maxLife: 71}, {x: 38, y: 100, vx: 3.885486457119709, vy: -3.852074343680655, size: 3.578178335966512, color: '#e0ffff', life: 92, maxLife: 92}, {x: 38, y: 100, vx: -4.031842350949687, vy: -4.445436017213227, size: 4.943118267654681, color: '#f0f8ff', life: 61, maxLife: 61}, {x: 38, y: 100, vx: -2.8353482180321454, vy: -3.643820656815419, size: 2.3109916024990684, color: '#e0ffff', life: 81, maxLife: 81}, {x: 38, y: 100, vx: -2.383950038441219, vy: -2.6783553397457447, size: 4.491150970290808, color: '#e0ffff', life: 89, maxLife: 89}, {x: 38, y: 100, vx: -5.872410418412059, vy: -5.058129057706084, size: 4.148135172788583, color: '#f0f8ff', life: 62, maxLife: 62}, {x: 38, y: 100, vx: -2.594628650148223, vy: -2.5922161610605063, size: 4.800112939851192, color: '#e0ffff', life: 85, maxLife: 85}, {x: 38, y: 100, vx: -6.059015591220477, vy: -6.55998082118228, size: 2.573310292201733, color: '#f0f8ff', life: 63, maxLife: 63}, {x: 38, y: 100, vx: -5.095901950296688, vy: -5.174778413386856, size: 4.668459551036844, color: '#e0ffff', life: 88, maxLife: 88}]
+];
+
+        particles = initialFireworks.flat();
+
+        function createNewFirework() {
+            const newFw = initialFireworks[Math.floor(Math.random() * initialFireworks.length)].map(p => ({...p}));
+            const offsetX = Math.random() * canvas.width;
+            newFw.forEach(part => {
+                part.x = (part.x / 100) * canvas.width + offsetX - (canvas.width / 2);
+                part.y = canvas.height - 50;
+            });
+            particles = particles.concat(newFw);
+        }
+
+        setInterval(createNewFirework, 1500);
+
+        function animate() {
+            ctx.fillStyle = 'rgba(124, 198, 230, 0.1)';  // trail effect on sky blue bg
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, i) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.1;  // gravity
+                p.life--;
+
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    return;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * (p.life / p.maxLife), 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life / p.maxLife;
+                ctx.fill();
+            });
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        function showSlide(num) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + num).classList.add('active');
+        }
+
+        function goBack(prev) {
+            showSlide(prev);
+        }
+    </script>
+</body>
+</html>
